@@ -21,11 +21,37 @@ Sur cette machine, `python3` peut pointer vers une version plus récente. L'envi
 
 ## Installation
 
+Python 3.11 est requis. Les versions sont figées dans `requirements.txt`. L'inférence de la démonstration tourne sur CPU, sous macOS comme sous Windows. L'entraînement MPS décrit plus bas est propre à Apple Silicon et n'est pas nécessaire pour lancer l'interface.
+
+### macOS
+
 ```bash
 python3.11 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+streamlit run src/app.py
 ```
+
+### Windows
+
+Dans PowerShell, depuis la racine du projet :
+
+```powershell
+py -3.11 -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+streamlit run src/app.py
+```
+
+Si `py -3.11` n'est pas reconnu, installer Python 3.11 depuis [python.org](https://www.python.org/downloads/) en cochant « Add python.exe to PATH ». `pip` installe la variante de `torch==2.15.0` correspondant au système.
+
+### Sans le dataset complet
+
+`models/best.pt` suffit pour la démonstration. L'interface accepte une image JPG, JPEG ou PNG déposée par l'utilisateur. La liste d'images du split test reste vide tant que `data/images/test` n'existe pas. Pour reconstruire le dataset, suivre `RECUPERATION_DATASET.md`.
+
+### Licence des poids
+
+`models/best.pt` est un affinage de YOLOv8n. Le fichier de poids déclare la licence AGPL-3.0, <https://ultralytics.com/license>. Cette licence permet de le redistribuer si l'avis est conservé et si le code correspondant accompagne le fichier. L'entraînement et l'inférence sont dans `src/`. Le dataset Construction Safety, sous CC BY 4.0, n'est pas versionné.
 
 ## Dataset
 

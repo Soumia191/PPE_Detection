@@ -19,6 +19,7 @@ runs/
 
 # Poids et artefacts volumineux
 *.pt
+!models/best.pt
 *.onnx
 *.engine
 
